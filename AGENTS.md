@@ -11,14 +11,15 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
   `.noindex`), never across the repos folder. Delete a clone or worktree once its work is pushed;
   keep at most two.
 - **Tests:** on a shared developer machine, one worker, one suite at a time (Jest/Vitest
-  `--maxWorkers=1`, Playwright `--workers=1`). `GITHUB_ACTIONS=true` (CI) or `CLAUDE_CODE_REMOTE=true`
-  (cloud session) means no shared machine: use what the runner has, unless a suite needs fewer for shared
-  state or memory. Neither set: assume shared. `--forceExit` on Jest runs you script. A new or
+  `--maxWorkers=1`, Playwright `--workers=1`). In CI (`GITHUB_ACTIONS=true`) or a cloud session
+  (`CLAUDE_CODE_REMOTE=true`), use what the runner has. `--forceExit` on Jest runs you script. A new or
   changed test passes repeated runs (Playwright `--repeat-each=5`, Vitest
   `--sequence.shuffle --repeat=3`, Jest `--randomize`): wait for state, not time; no real clocks,
   randomness or network. Never raise retries or timeouts.
 - **Processes:** stop every background process you started and time-limit long waits. Never stop
   one you did not start; report it.
+- **Typecheck and push:** `~/.qualy/typecheck` where installed, never `tsc`; heavy jobs via
+  `~/.qualy/slot` if present. Push a branch once, no retry loops; on failure, find why.
 - **Secrets:** never print a secret value (`.env`, Secret Manager, CI secrets, Cloud Build trigger
   substitutions, which hold plaintext GitHub tokens). Key names only. A workflow that reads a
   secret at run time gets its own narrow one (standards `docs/agents/runtime-secrets.md`).
@@ -54,7 +55,6 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
 - **Docs are part of the feature:** a new feature or a material UI change updates the training
   guides in `QualyHQ/pws`; a new or changed API updates `QualyHQ/docs`. Each its own PR, linked
   both ways (standards `docs/agents/training.md`).
-- **Slow machine?** Run `node scripts/dev-machine-check.mjs` from QualyHQ/standards.
 
 ## Pull requests
 
@@ -76,7 +76,7 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
 - **Tickets, ideas and projects** (support-core ADR-062, ADR-064): before opening a PR, read the
   projects (Qualy MCP `project_list`; `project_items_for` on its ticket or idea) and tell the user
   which fit, best first. None fits and the work is project-sized: recommend a new one
-  (`project_create` makes a suggestion a person accepts; never accept it yourself); small work is
+  (`project_create` makes a suggestion; accept it with `project_accept` once your user agrees); small work is
   `Project: none`. The body carries `Project: PRJ-…` or `Milestone: MS-…` (the PR template check
   fails without one), plus `Fixes:`/`Ticket: TKT-…` and `Implements:`/`Idea: IDEA-…`; confirm
   ticket links with `ticket_link_add`. Merging never closes a ticket or emails a customer.
