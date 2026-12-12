@@ -71,8 +71,8 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
 - **Push in batches:** every push to a ready PR reruns its whole CI tier. Commit locally as often as
   you like; iterate in the draft and push each round's fixes (review, CI, follow-ups) at once, never
   to see what CI says. More coming? `gh pr ready --undo` until it's in.
-- **Merged isn't done:** watch `master`'s run for your merge commit, promote, and report it live or
-  say what stopped it. An "Advisory blocks the deploy" warning means it won't deploy yet.
+- **Stop at `master`:** merge on `ci-gate`, report `master`'s run, stop. Promote only when your user
+  asks; report it live or what stopped it.
 - **Tickets, ideas and projects** (support-core ADR-110): one tracking line per PR. Build work:
   `project_list` first, then `Project: PRJ-…`/`Milestone: MS-…`; project-sized, no fit:
   `project_create` (on the board; Undo), plain title and why, no ADR numbers. A new add-on is
