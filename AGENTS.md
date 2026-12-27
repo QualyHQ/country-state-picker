@@ -3,9 +3,8 @@
 <!-- agent-rules:core (QualyHQ/standards templates/agent-machine-rules.md; edit there, sync with scripts/sync-agent-rules.mjs) -->
 ## Working on a developer machine
 
-For every coding agent (Claude Code, Codex, Cursor and others). Several sessions share the
-machine; keep CPU, memory and disk quiet. Topic docs named "standards `docs/agents/<x>.md`" are
-read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H 'Accept: application/vnd.github.raw'`.
+Agent sessions share the machine; keep CPU, memory and disk quiet. Topic docs named
+"standards `docs/agents/<x>.md`" are on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H 'Accept: application/vnd.github.raw'`.
 
 - **Scratch work** goes in `.claude/worktrees/` or a temp folder (on macOS one ending in
   `.noindex`), never across the repos folder. Delete a clone or worktree once its work is pushed;
@@ -15,9 +14,10 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
   (`CLAUDE_CODE_REMOTE=true`), use what the runner has. `--forceExit` on Jest runs you script. A new or
   changed test passes repeated runs (Playwright `--repeat-each=5`, Vitest
   `--sequence.shuffle --repeat=3`, Jest `--randomize`): wait for state, not time; no real clocks,
-  randomness or network. Never raise retries or timeouts.
+  randomness or network. Never raise retries or timeouts. A shared test barrel never re-exports an
+  app bootstrap or anything importing the whole app; every suite loads it.
 - **Processes:** stop every background process you started and time-limit long waits. Never stop
-  one you did not start; report it.
+  one you didn't start; report it.
 - **Typecheck and push:** `~/.qualy/typecheck` where installed, never `tsc`; heavy jobs via
   `~/.qualy/slot` if present. Push a branch once, no retry loops; on failure, find why.
 - **Secrets:** never print a secret value (`.env`, Secret Manager, CI secrets, Cloud Build trigger
@@ -27,9 +27,9 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
   the support-core MCP tool `dev_credential_issue` (`scope: npm:qualyhq:read`, a reason) and run the
   `usage` command it returns; it lasts 1 h (standards `docs/agents/credentials.md`).
 - **Google Cloud reads** (Qualy projects, not NexPay): the support-core MCP tool `dev_gcloud` (needs
-  the developer role; missing, ask your user), never a local `gcloud` login. Tell your user what you
-  found in your own words; never paste its output. A refused command is asked for, never worked
-  around (standards `docs/agents/google-cloud.md`).
+  the developer role; missing, ask your user), never a local `gcloud` login. Report in
+  your own words, never its output. A refused command is asked for, never worked around
+  (standards `docs/agents/google-cloud.md`).
 - **Words users see:** sector-agnostic, no education terms (contact, supplier or partner, item,
   tenant); say "split", never "commission".
 - **Copy:** before writing UI text, read standards `docs/agents/copy.md`.
@@ -47,8 +47,8 @@ read on demand: `gh api repos/QualyHQ/standards/contents/docs/agents/<x>.md -H '
   silence them (`eslint-disable`, `@ts-ignore`, skipped tests) to get green.
 - **Qualy MCP** (product analytics, tickets, production data by impersonation): use it before
   guessing, read-only, and never copy real data out (standards `docs/agents/qualy-mcp.md`).
-- **Instrumentation is part of the feature:** a new feature adds the events we will want to know
-  about, in the same change (standards `docs/agents/analytics.md`).
+- **Instrumentation is part of the feature:** a new feature ships the events we'll want in the
+  same change (standards `docs/agents/analytics.md`).
 - **MCP tools and apps are part of the feature:** a new feature or endpoint ships its MCP tools, or
   the PR's Details say why none (standards `docs/agents/mcp.md`). In dashboard, kit, mcp-apps and
   core, a change to a record screen, wording, action or tool output checks its apps (`mcp-apps.md`).
