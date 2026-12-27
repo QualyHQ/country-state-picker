@@ -64,13 +64,14 @@ Agent sessions share the machine; keep CPU, memory and disk quiet. Topic docs na
 - **Before `gh pr ready`,** at the worker limit under Tests: lint, typecheck, the related tests, the whole suite when
   you changed shared code; and an independent review (Codex or Kimi via `peer`, else a fresh
   sub-agent). Detail: standards `docs/agents/pull-requests.md` and `docs/agents/reviews.md`.
-- **After opening a PR:** watch it and fix it yourself until it merges, without being asked (desktop
-  app: Auto-fix and CI monitor for the session's own repo; check other repos' CI yourself). Merge on `ci-gate`.
-  Reproduce each failure locally, fix the cause, batch related fixes into one push. Never skip a
-  test or bypass a gate; ask the owner after 3 failed attempts or when it needs a product decision.
-- **Push in batches:** every push to a ready PR reruns its whole CI tier. Commit locally as often as
-  you like; iterate in the draft and push each round's fixes (review, CI, follow-ups) at once, never
-  to see what CI says. More coming? `gh pr ready --undo` until it's in.
+- **After opening a PR:** watch it and fix it yourself until it merges, unasked (desktop app:
+  Auto-fix and CI monitor for the session's own repo; check other repos' CI yourself).
+  Reproduce failures locally, fix the cause. Never skip a test or bypass a gate; ask the owner
+  after 3 failed attempts or for a product decision.
+- **Group small fixes, push once:** fixes under 50 lines in one module or screen share one PR, up
+  to 400 lines. Work in the draft, push once when ready, then once per round of review or CI
+  fixes. Merge the base in only for a conflict or a required check. Always separate: urgent
+  production fixes, `risk:*` changes, unrelated areas.
 - **Stop at `master`:** merge on `ci-gate`, report `master`'s run, stop. Promote only when your user
   asks; report it live or what stopped it.
 - **Tickets, ideas and projects** (support-core ADR-110): one tracking line per PR. Build work:
